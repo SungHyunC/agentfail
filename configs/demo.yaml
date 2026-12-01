@@ -1,0 +1,37 @@
+# Settings for the synthetic demo. `python -m agentfail demo` uses this file; single
+# stages can reuse it, e.g.  python -m agentfail --config configs/demo.yaml train
+paths:
+  data: data/demo
+  results: results/demo
+
+spark:
+  shuffle_partitions: 8
+  driver_memory: 4g
+
+features:
+  frac_cuts: [0.2, 0.4, 0.6, 0.8, 1.0]
+  monitor_checkpoints: [5, 10, 20, 30, 40]
+
+model:
+  folds: 3
+  parallel_folds: 3
+  # GBT runs ~100 small Spark jobs per fit: right at scale, slow on toy data. The demo uses LR.
+  algos: [lr]
+  monitor_algo: lr
+  lr: {reg_param: 0.01, elastic_net: 0.0, max_iter: 30, C: 1.0}   # toy data converges fast
+  fpr_grid: [0.02, 0.05, 0.1, 0.2]
+
+analysis:
+  cuts: [10, 20]
+  learning_fractions: [0.2, 0.5, 1.0]
+  learning_algos: [lr]
+  permutation_repeats: 1
+
+policy:
+  permutations: 32
+  bootstrap: 300
+
+perf:
+  cores: [1, 2, 4]
+  repeats: 1
+  shuffle_partitions: [4, 8, 16, 32]

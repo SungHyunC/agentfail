@@ -1,0 +1,16 @@
+# Override for a large workstation (e.g. 8 cores / 16 threads, 128 GB RAM):
+#   python -m agentfail --config configs/workstation.yaml <command>
+#   or set AGENTFAIL_CONFIG to this file's path (scripts/run_all.ps1 does not pass --config).
+paths:
+  # Large tables outside the repository: short paths (Windows MAX_PATH) and the
+  # data survives if the checkout is moved or deleted. ~ is the home folder.
+  data: ~/.agentfail/data
+
+spark:
+  master: local[16]
+  driver_memory: 48g
+  shuffle_partitions: 128
+  local_dir: ~/.agentfail/spark-tmp   # shuffle/spill files; keep this path short on Windows
+
+perf:
+  cores: [1, 2, 4, 6, 8, 12, 16]   # beyond 8 = SMT threads, expect the curve to flatten

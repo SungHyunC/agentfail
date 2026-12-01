@@ -1,0 +1,9 @@
+format,bytes,query,median_s
+json,1438068529,full_scan_groupby,25.636817949998658
+json,1438068529,two_column_filter,1.3971396000124514
+json_gz,99224769,full_scan_groupby,2.420435349980835
+json_gz,99224769,two_column_filter,0.8699691999936476
+parquet_snappy,90473203,full_scan_groupby,0.7316734000341967
+parquet_snappy,90473203,two_column_filter,0.3917004499817267
+parquet_zstd,55449196,full_scan_groupby,0.40570404997561127
+parquet_zstd,55449196,two_column_filter,0.3021319499821402

@@ -1,0 +1,94 @@
+# The public corpora used in the study (surveyed 2026-11-27).
+#
+# revision pins the exact Hugging Face commit, so shard names, run ids
+# ("<dataset>:<shard>:<row>") and every result stay reproducible even if a
+# dataset is updated later.
+#
+# label:  labeled       resolved/unresolved known per trajectory
+#         success_only  only successful trajectories were published
+#         unlabeled     no outcome published
+# rows / download_gb / uncompressed_gb come from the Hugging Face dataset server.
+
+datasets:
+  nebius_sweagent:
+    hf_id: nebius/SWE-agent-trajectories
+    revision: 68195a1450865274106246d0d0296a1d6807b88e
+    files: [data/train-*.parquet]          # 12 shards, 81-95 MB
+    adapter: sweagent_nebius
+    framework: swe-agent
+    label: labeled                          # column `target`
+    rows: 80036
+    download_gb: 1.04
+    uncompressed_gb: 4.92
+
+  swerebench_openhands:
+    hf_id: nebius/SWE-rebench-openhands-trajectories
+    revision: 35455389ab51bf5e2306bfd436ef72d0f98bf882
+    files: [trajectories.parquet]           # a single 1.98 GB file
+    adapter: openhands
+    framework: openhands
+    model: Qwen3-Coder-480B-A35B-Instruct   # OpenHands v0.54.0 (dataset card)
+    label: labeled                          # column `resolved` (0/1)
+    rows: 67074
+    download_gb: 1.94
+    uncompressed_gb: 15.46
+
+  swesmith:
+    hf_id: SWE-bench/SWE-smith-trajectories
+    revision: 08e109b4a59eaeebf80e4675cd125d42e7ac99a4
+    # Three action formats of the same SWE-agent runs. data/train-* is a fourth,
+    # older copy that the dataset server does not expose as a split; skip it.
+    files: [data/tool-*.parquet, data/xml-*.parquet, data/ticks-*.parquet]
+    adapter: sweagent_smith
+    framework: swe-agent
+    label: labeled                          # column `resolved`
+    rows: 76002                             # tool 24,100 + xml 26,076 + ticks 25,826
+    download_gb: 2.95
+    uncompressed_gb: 8.66
+
+  swezero:
+    hf_id: nvidia/SWE-Zero-openhands-trajectories
+    revision: 7b3cd106d00f60918e722d33a1d74bc67072a7ea
+    files: [data/train-*.parquet]           # 64 shards
+    adapter: openhands
+    framework: openhands
+    model: Qwen3-Coder-480B-A35B-Instruct
+    label: unlabeled
+    execution: false                        # "execution-free": tool output is not from a real sandbox
+    rows: 318115
+    download_gb: 11.37
+    uncompressed_gb: 31.61
+
+  swehero:
+    hf_id: nvidia/SWE-Hero-openhands-trajectories
+    revision: 150bc119e52c647216fce285fd801f16b6fd745b
+    files: [data/train-*.parquet]           # 14 shards
+    adapter: openhands
+    framework: openhands
+    model: Qwen3-Coder-480B-A35B-Instruct
+    label: unlabeled                        # card does not state an outcome filter
+    rows: 34269
+    download_gb: 2.24
+    uncompressed_gb: 7.91
+
+  minisweagent:
+    hf_id: Kwai-Klear/SWE-smith-mini_swe_agent_plus-trajectories-66k
+    revision: 750b2c11239fd5e32f97e6cfb9bf80fb9a9a2983
+    files: [data/train-*.parquet]           # 47 shards, 25-35 MB
+    adapter: minisweagent
+    framework: mini-swe-agent
+    model: unknown
+    label: success_only                     # listed as "successful" trajectories
+    rows: 65994
+    download_gb: 1.47
+    uncompressed_gb: 3.38
+
+mast:
+  hf_id: mcemri/MAST-Data
+  revision: 95118ac951421753cf1deb87ddea3b01e693c41b
+  files: [MAD_full_dataset.json]
+  rows: 1642
+  # Dataset card: the 14 failure-mode labels of the 1,642 traces come from an LLM
+  # judge. Only MAD_human_labelled_dataset.json (19 traces, 3 annotators) is
+  # human-labelled.
+  human_labelled_file: MAD_human_labelled_dataset.json

@@ -1,0 +1,30 @@
+[
+  {
+    "threshold": 0.75,
+    "cut_type": "k",
+    "scope": "all",
+    "cut_value": 100.0,
+    "auc": 0.853824227936294
+  },
+  {
+    "threshold": 0.75,
+    "cut_type": "k",
+    "scope": "dataset=nebius_sweagent",
+    "cut_value": 40.0,
+    "auc": 0.7616443321707862
+  },
+  {
+    "threshold": 0.75,
+    "cut_type": "k",
+    "scope": "dataset=swerebench_openhands",
+    "cut_value": null,
+    "auc": null
+  },
+  {
+    "threshold": 0.75,
+    "cut_type": "k",
+    "scope": "dataset=swesmith",
+    "cut_value": null,
+    "auc": null
+  }
+]

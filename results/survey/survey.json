@@ -1,0 +1,218 @@
+{
+  "nebius_sweagent": {
+    "hf_id": "nebius/SWE-agent-trajectories",
+    "pinned_revision": "68195a1450865274106246d0d0296a1d6807b88e",
+    "current_revision": "68195a1450865274106246d0d0296a1d6807b88e",
+    "revision_drift": false,
+    "framework": "swe-agent",
+    "label": "labeled",
+    "shards": 12,
+    "shard_bytes": 1114367701,
+    "rows": 80036,
+    "configs": {
+      "default": {
+        "rows": {
+          "train": 80036
+        },
+        "download_bytes": 1114367701,
+        "dataset_bytes": 5280392227,
+        "columns": [
+          "instance_id",
+          "model_name",
+          "target",
+          "trajectory",
+          "exit_status",
+          "generated_patch",
+          "eval_logs"
+        ]
+      }
+    }
+  },
+  "swerebench_openhands": {
+    "hf_id": "nebius/SWE-rebench-openhands-trajectories",
+    "pinned_revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882",
+    "current_revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882",
+    "revision_drift": false,
+    "framework": "openhands",
+    "label": "labeled",
+    "shards": 1,
+    "shard_bytes": 2079503354,
+    "rows": 67074,
+    "configs": {
+      "default": {
+        "rows": {
+          "train": 67074
+        },
+        "download_bytes": 2079503354,
+        "dataset_bytes": 16601470451,
+        "columns": [
+          "trajectory_id",
+          "instance_id",
+          "repo",
+          "trajectory",
+          "tools",
+          "model_patch",
+          "exit_status",
+          "resolved",
+          "gen_tests_correct",
+          "pred_passes_gen_tests"
+        ]
+      }
+    }
+  },
+  "swesmith": {
+    "hf_id": "SWE-bench/SWE-smith-trajectories",
+    "pinned_revision": "08e109b4a59eaeebf80e4675cd125d42e7ac99a4",
+    "current_revision": "08e109b4a59eaeebf80e4675cd125d42e7ac99a4",
+    "revision_drift": false,
+    "framework": "swe-agent",
+    "label": "labeled",
+    "shards": 24,
+    "shard_bytes": 3171137897,
+    "rows": 76002,
+    "configs": {
+      "default": {
+        "rows": {
+          "tool": 24100,
+          "xml": 26076,
+          "ticks": 25826
+        },
+        "download_bytes": 3171137897,
+        "dataset_bytes": 9299674061,
+        "columns": [
+          "messages",
+          "instance_id",
+          "resolved",
+          "model",
+          "traj_id",
+          "patch"
+        ]
+      }
+    }
+  },
+  "swezero": {
+    "hf_id": "nvidia/SWE-Zero-openhands-trajectories",
+    "pinned_revision": "7b3cd106d00f60918e722d33a1d74bc67072a7ea",
+    "current_revision": "7b3cd106d00f60918e722d33a1d74bc67072a7ea",
+    "revision_drift": false,
+    "framework": "openhands",
+    "label": "unlabeled",
+    "shards": 64,
+    "shard_bytes": 12207153721,
+    "rows": 318115,
+    "configs": {
+      "default": {
+        "rows": {
+          "train": 318115
+        },
+        "download_bytes": 12207153721,
+        "dataset_bytes": 33945440130,
+        "columns": [
+          "instance_id",
+          "repo",
+          "license",
+          "trajectory_id",
+          "trajectory",
+          "model_patch",
+          "dataset"
+        ]
+      }
+    }
+  },
+  "swehero": {
+    "hf_id": "nvidia/SWE-Hero-openhands-trajectories",
+    "pinned_revision": "150bc119e52c647216fce285fd801f16b6fd745b",
+    "current_revision": "150bc119e52c647216fce285fd801f16b6fd745b",
+    "revision_drift": false,
+    "framework": "openhands",
+    "label": "unlabeled",
+    "shards": 14,
+    "shard_bytes": 2402012417,
+    "rows": 34269,
+    "configs": {
+      "default": {
+        "rows": {
+          "train": 34269
+        },
+        "download_bytes": 2402012417,
+        "dataset_bytes": 8491261226,
+        "columns": [
+          "instance_id",
+          "repo",
+          "license",
+          "trajectory_id",
+          "trajectory",
+          "model_patch",
+          "dataset"
+        ]
+      }
+    }
+  },
+  "minisweagent": {
+    "hf_id": "Kwai-Klear/SWE-smith-mini_swe_agent_plus-trajectories-66k",
+    "pinned_revision": "750b2c11239fd5e32f97e6cfb9bf80fb9a9a2983",
+    "current_revision": "750b2c11239fd5e32f97e6cfb9bf80fb9a9a2983",
+    "revision_drift": false,
+    "framework": "mini-swe-agent",
+    "label": "success_only",
+    "shards": 47,
+    "shard_bytes": 1579055064,
+    "rows": 65994,
+    "configs": {
+      "default": {
+        "rows": {
+          "train": 65994
+        },
+        "download_bytes": 1579055064,
+        "dataset_bytes": 3630627734,
+        "columns": [
+          "instance_id",
+          "messages"
+        ]
+      }
+    }
+  },
+  "mast": {
+    "hf_id": "mcemri/MAST-Data",
+    "pinned_revision": "95118ac951421753cf1deb87ddea3b01e693c41b",
+    "current_revision": "95118ac951421753cf1deb87ddea3b01e693c41b",
+    "revision_drift": false,
+    "framework": "multi-agent",
+    "label": "llm-judge",
+    "shards": 1,
+    "shard_bytes": 199574367,
+    "rows": 1642,
+    "configs": {
+      "default": {
+        "rows": {
+          "train": 1642
+        },
+        "download_bytes": null,
+        "dataset_bytes": 190983365,
+        "columns": [
+          "mas_name",
+          "llm_name",
+          "benchmark_name",
+          "trace_id",
+          "trace",
+          "mast_annotation"
+        ]
+      },
+      "human_labelled": {
+        "rows": {
+          "train": 19
+        },
+        "download_bytes": null,
+        "dataset_bytes": 2514050,
+        "columns": [
+          "round",
+          "mas_name",
+          "benchmark_name",
+          "trace_id",
+          "trace",
+          "annotations"
+        ]
+      }
+    }
+  }
+}

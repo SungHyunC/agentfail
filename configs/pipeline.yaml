@@ -1,0 +1,107 @@
+# Pipeline settings. Relative paths are resolved against the repository root.
+# Override values with another YAML file:  python -m agentfail --config my.yaml <command>
+# The environment variable AGENTFAIL_DATA moves the data directory (e.g. to a bigger disk).
+
+paths:
+  data: data            # every intermediate table (raw shards, compact, steps, features, ...)
+  results: results      # small CSV/JSON summaries and figures
+
+spark:
+  master: local[*]
+  task_retries: 4       # local[n] -> local[n,4]: retry transient task failures
+  driver_memory: 8g     # local mode: the driver JVM executes every task
+  shuffle_partitions: 64
+  max_partition_bytes: 64m
+  local_dir: null       # shuffle/spill scratch dir (default: system temp); keep the path short on Windows
+  extra: {}             # any other spark.* setting, e.g. {spark.sql.adaptive.enabled: "true"}
+
+gpu:
+  # Machine policy: GPU work (none of the default pipeline uses one) runs on the
+  # SECOND GPU only. Exported as CUDA_VISIBLE_DEVICES with CUDA_DEVICE_ORDER=PCI_BUS_ID,
+  # so in-process device 0 is physical GPU 1 as numbered by nvidia-smi.
+  device: 1
+
+ingest:
+  text_head_chars: 512  # kept from the start of every message
+  text_tail_chars: 512  # and from its end (exit codes, tracebacks, test summaries live there)
+  action_chars: 1024    # extracted command / tool-call arguments
+  delete_raw: true      # streaming mode: delete each raw shard once it is compacted
+  min_free_gb: 5        # stop before a download would leave less free disk than this
+  spark_conf:
+    # Raw rows are huge (SWE-rebench averages ~230 KB per trajectory). The vectorized
+    # Parquet reader decodes 4096 rows per batch by default, ~1 GB per task here.
+    spark.sql.parquet.columnarReaderBatchSize: 128
+
+tokens:
+  chars_per_token: 4.0  # coarse conversion for cost estimates (same for every policy)
+
+features:
+  frac_cuts: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  step_cuts: [5, 10, 20]                                   # predictability curve by step count
+  monitor_checkpoints: [5, 10, 15, 20, 30, 40, 50, 60, 80, 100]  # where the online monitor looks
+  recent_window: 5
+  minhash:
+    enabled: true
+    shingle: token        # token: whitespace tokens of the command; char: character n-grams
+    char_ngram: 4         # (shingle: char only)
+    num_hash_tables: 16   # = bands x rows; 16 keeps the similarity estimate fine-grained (1/16)
+    band_rows: 2          # 8 bands: a pair with Jaccard 0.7 becomes a candidate with p = 0.995
+    num_features: 262144
+    min_chars: 8
+    jaccard_threshold: 0.7
+
+model:
+  folds: 5              # repository-disjoint folds: fold = pmod(xxhash64(repo), folds)
+  # tasks: every cut's folds and models are fitted with scikit-learn inside one Spark task
+  #        (groupBy(cut).applyInPandas), the cuts in parallel on all cores - see models/tasks.py
+  # spark-ml: every fit is a Spark ML job (MLlib LogisticRegression / GBTClassifier)
+  engine: tasks
+  parallel_folds: 5     # spark-ml only: folds trained concurrently (thread pool submitting Spark jobs)
+  seed: 410
+  algos: [lr, gbt]
+  lr: {reg_param: 0.01, elastic_net: 0.0, max_iter: 200, C: 1.0}   # C: scikit-learn (tasks engine)
+  gbt: {max_depth: 5, max_iter: 50, step_size: 0.1, subsampling_rate: 0.8}   # spark-ml GBTClassifier
+  hgb: {max_iter: 300, learning_rate: 0.08, max_leaf_nodes: 31, min_samples_leaf: 40, l2_regularization: 1.0}
+  monitor_algo: gbt     # model whose out-of-fold scores drive the monitor
+  monitor_feature_set: behavior
+  monitor_calibration: per_dataset   # stop thresholds per corpus (pooled: one set for all corpora)
+  target_fpr: 0.05
+  fpr_grid: [0.01, 0.02, 0.05, 0.1, 0.2]
+
+analysis:
+  # Follow-up analyses: learning-curve, signals, issues, savings-check, preflight
+  cuts: [10, 20, 40]          # k cuts (steps observed); `issues` uses those that are also monitor checkpoints
+  learning_fractions: [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]   # share of the training folds' runs
+  learning_algos: [lr, gbt]
+  permutation_repeats: 3      # shuffles per feature group / feature, test fold and corpus
+  billing:                    # token-savings check: prices relative to an uncached input character
+    proxy: {cache_read: 1.0, output: 1.0}              # the cost proxy used everywhere else (no caching)
+    cached: {cache_read: 0.1, output: 1.0}             # prompt caching: re-read prefix at 10 % of the input price
+    cached_output_x5: {cache_read: 0.1, output: 5.0}   # ... and output priced at 5x input
+  preflight:                  # what the task statement predicts before step 1 (models/preflight.py)
+    markers: ["ISSUE:", "<issue_description>", "<pr_description>"]   # issue text starts after the first one
+    hash_features: 262144     # hashed word n-grams of the issue text
+    ngram_max: 2
+    C: 0.5                    # logistic regression on the step-0 features
+    max_iter: 2000
+    cuts: null                # checkpoints for issue + behavior models (null: features.monitor_checkpoints)
+    skip_shares: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]   # share of the false-positive budget spent on skipping
+    top_terms: 15
+    term_min_repos: 10        # n-grams found in fewer repositories are left out of the term table
+
+policy:
+  budgets_x_median: [1, 1.5, 2, 3, 4, 6]   # per-issue token budget, in median single-run costs
+  step_caps: [20, 30, 50, 75]
+  permutations: 64      # random orders of an issue's logged runs per replay
+  bootstrap: 1000       # resamples of issues for confidence intervals
+  min_runs_per_issue: 2
+  issue_key: [dataset, instance_id]
+
+perf:
+  cores: [1, 2, 4, 6, 8]          # weak scaling: local[n] processes n / max(cores) of the data
+  repeats: 3
+  shuffle_partitions: [8, 16, 32, 64, 128, 256]
+
+synth:
+  issues_per_dataset: 120
+  seed: 7

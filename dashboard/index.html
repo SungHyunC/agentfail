@@ -1,0 +1,217 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .af { --af-gap: var(--cds-gap-md); }
+  .af-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+  .af-lede { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 78ch; line-height: 1.55; }
+  .af-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .af-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin: 0 0 var(--cds-gap-lg); }
+  .af-nav a { color: var(--color-fg-muted); text-decoration: none; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px 10px; }
+  .af-nav a:hover { color: var(--color-fg); }
+  .af-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: var(--af-gap); margin: 0 0 var(--cds-gap-xl); }
+  .af-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .af-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .af-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 6px 0 4px; white-space: nowrap; }
+  .af-kpi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+  .af-sec { margin: 0 0 var(--cds-gap-xl); scroll-margin-top: 12px; }
+  .af-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .af-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .af-sub { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); max-width: 82ch; line-height: 1.5; }
+  .af-sub b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .af-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: var(--af-gap); }
+  .af-chart { position: relative; min-height: 270px; }
+  .af-chart-sm { position: relative; min-height: 200px; }
+  .af-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .af-svg .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .af-svg .domain, .af-svg .tick line { stroke: var(--cds-chart-axis); }
+  .af-svg .af-gridline { stroke: var(--cds-chart-grid); }
+  .af-svg .af-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .af-svg .af-ref-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .af-svg .af-bar-label { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+  .af-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .af-tip .af-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+  .af-tip i, .af-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .af-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 6px 0 0; }
+  .af-table-wrap { overflow-x: auto; }
+  .af-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .af-table th, .af-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+  .af-table th:first-child, .af-table td:first-child { text-align: left; }
+  .af-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .af-table td.af-left { text-align: left; }
+  .af-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  .af-dot-done { background: var(--color-ok); } .af-dot-running { background: var(--color-warn); } .af-dot-partial { background: var(--color-warn); } .af-dot-pending { background: var(--color-border-line); }
+  .af-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin: 0 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .af-img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: #fcfcfb; }
+  .af-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; line-height: 1.45; }
+  .af-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+  .af-details { margin-top: var(--cds-gap-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.55; }
+  .af-details summary { cursor: pointer; color: var(--color-fg); }
+  .af-details dt { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-top: 8px; }
+  .af-details dd { margin: 2px 0 0; }
+  @media print { .af-nav, .af-controls { display: none; } }
+</style>
+
+<div class="af">
+  <h1 class="af-title" id="top">When does coding-agent failure become predictable?</h1>
+  <p class="af-lede" id="lede">Of the <b data-draw="kpi" data-kpi="runs_published" data-source="kpis" data-where="kpi=runs_published" data-field="value">—</b> trajectories published in six public corpora, <b data-draw="kpi" data-kpi="runs_ingested" data-source="kpis" data-where="kpi=runs_ingested" data-field="value">—</b> are ingested and parsed into <b data-draw="kpi" data-kpi="steps_parsed" data-source="kpis" data-where="kpi=steps_parsed" data-field="value">—</b> steps. On the <b data-draw="kpi" data-kpi="labeled_runs" data-source="kpis" data-where="kpi=labeled_runs" data-field="value">—</b> runs with a known outcome, the agent's behavior in its first 20 steps predicts failure with an AUC of <b data-draw="kpi" data-kpi="auc_k20" data-source="kpis" data-where="kpi=auc_k20" data-field="value">—</b>, and a monitor held to a 5 % false-positive rate in each corpus would save <b data-draw="kpi" data-kpi="savings_5" data-source="kpis" data-where="kpi=savings_5" data-field="value">—</b> of tokens.</p>
+
+  <nav class="af-nav" aria-label="Sections">
+    <a href="#status">Pipeline</a><a href="#architecture">Architecture</a><a href="#data">Data</a><a href="#predict">Predictability</a><a href="#monitor">Monitor</a><a href="#restart">Restarts</a><a href="#transfer">Transfer</a><a href="#mast">MAST</a><a href="#perf">Performance</a>
+  </nav>
+
+  <div class="af-kpis" id="kpis">
+    <div class="af-card" id="kpi-ingested"><div class="af-kpi-label">Runs ingested</div><div class="af-kpi-value"><span data-draw="kpi" data-kpi="runs_ingested" data-source="kpis" data-where="kpi=runs_ingested" data-field="value">—</span></div><div class="af-kpi-note">downloaded, checksummed and compacted</div></div>
+    <div class="af-card" id="kpi-steps"><div class="af-kpi-label">Steps parsed</div><div class="af-kpi-value"><span data-draw="kpi" data-kpi="steps_parsed" data-source="kpis" data-where="kpi=steps_parsed" data-field="value">—</span></div><div class="af-kpi-note">one row per LLM call, after ETL</div></div>
+    <div class="af-card" id="kpi-auc"><div class="af-kpi-label">AUC after 20 steps</div><div class="af-kpi-value"><span data-draw="kpi" data-kpi="auc_k20" data-source="kpis" data-where="kpi=auc_k20" data-field="value">—</span></div><div class="af-kpi-note">all labeled corpora, boosted trees; 0.5 = chance</div></div>
+    <div class="af-card" id="kpi-savings"><div class="af-kpi-label">Token savings at 5 % FPR</div><div class="af-kpi-value"><span data-draw="kpi" data-kpi="savings_5" data-source="kpis" data-where="kpi=savings_5" data-field="value">—</span></div><div class="af-kpi-note">a trained 0.6B LLM monitor reports 14.6–20.4 %</div></div>
+    <div class="af-card" id="kpi-tpr"><div class="af-kpi-label">Failing runs stopped</div><div class="af-kpi-value"><span data-draw="kpi" data-kpi="tpr_5" data-source="kpis" data-where="kpi=tpr_5" data-field="value">—</span></div><div class="af-kpi-note">true-positive rate at the same 5 % FPR</div></div>
+    <div class="af-card" id="kpi-earliest"><div class="af-kpi-label">Earliest reliable step (nebius)</div><div class="af-kpi-value">k = <span data-draw="kpi" data-kpi="earliest_nebius" data-source="kpis" data-where="kpi=earliest_nebius" data-field="value">—</span></div><div class="af-kpi-note">first checkpoint with AUC ≥ 0.75</div></div>
+  </div>
+
+  <section class="af-sec" id="status">
+    <h2 class="af-h2">Pipeline status</h2>
+    <p class="af-sub">Every stage writes its output to disk; this table is a snapshot of those outputs. Ingestion streams one shard at a time and resumes from its manifest.</p>
+    <div class="af-grid2">
+      <div class="af-card" id="stages-card">
+        <h3 class="af-h3">Stages</h3>
+        <div class="af-table-wrap"><table class="af-table" data-source="stages" data-row-key="stage"><thead><tr><th data-field="stage">Stage</th><th data-field="status">Status</th><th data-field="detail">Detail</th><th data-field="finished_at">Finished</th></tr></thead><tbody data-draw="stages-body"></tbody></table></div>
+      </div>
+      <div class="af-card" id="ingest-card">
+        <h3 class="af-h3">Ingestion by corpus (shards)</h3>
+        <div class="af-chart-sm dash-skeleton" data-draw="ingest-chart" data-source="corpora" id="ingest-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="architecture">
+    <h2 class="af-h2">Architecture</h2>
+    <p class="af-sub">Seven public datasets stream through a disk-bounded ingestion into Spark tables; every analysis reads those tables. The second figure shows how the feature stage gets by with one shuffle, and how model fitting is spread over the cores.</p>
+    <img class="af-img" src="/_blob/1e9c9149d63d14512e54c1ffd9c7cd0f" alt="System architecture: Hugging Face sources, streaming ingestion, Spark tables, analyses and outputs">
+    <img class="af-img" style="margin-top: var(--cds-gap-md)" src="/_blob/a2d4ac50f11c7e0f38e8c61704c842c0" alt="Spark plan of the feature stage with a single shuffle, and Spark ML versus task-parallel model fitting">
+  </section>
+
+  <section class="af-sec" id="data">
+    <h2 class="af-h2">The corpora</h2>
+    <p class="af-sub">Three corpora record whether each run resolved its issue; the other three are used for scale and description. Steps are LLM calls.</p>
+    <div class="af-card" id="corpora-card">
+      <div class="af-table-wrap"><table class="af-table" data-source="corpora" data-row-key="dataset"><thead><tr><th data-field="name">Corpus</th><th data-field="framework">Framework</th><th data-field="label">Outcome</th><th data-field="runs_ingested">Runs</th><th data-field="steps">Steps</th><th data-field="resolve_rate">Resolved</th><th data-field="steps_p50">Median steps</th><th data-field="steps_p90">p90 steps</th><th data-field="error_rate">Error steps</th><th data-field="compact_mb">Compact size</th></tr></thead><tbody data-draw="corpora-body"></tbody></table></div>
+    </div>
+    <div class="af-grid2" style="margin-top: var(--cds-gap-md)">
+      <div class="af-card" id="mix-card">
+        <h3 class="af-h3">What the agents do: share of steps by action</h3>
+        <div class="af-chart dash-skeleton" data-draw="mix-chart" data-source="action_mix" id="mix-chart"></div>
+      </div>
+      <div class="af-card" id="length-card">
+        <h3 class="af-h3">Failed runs are longer: mean steps by outcome</h3>
+        <div class="af-chart dash-skeleton" data-draw="length-chart" data-source="corpora" id="length-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="predict">
+    <h2 class="af-h2">When does failure become predictable?</h2>
+    <p class="af-sub">Out-of-fold AUC on repository-disjoint folds. Left: a live monitor's view, after k steps of runs still going. Right: after a share of the whole run, where counts leak the run's length, so only rates (length-invariant) are a fair model and the step count is the baseline. Within one corpus the numbers are lower than pooled ones, because pooling also rewards telling corpora apart.</p>
+    <div class="af-controls"><label for="scope-select">Corpus</label>
+      <select class="dash-select" id="scope-select" aria-label="Corpus">
+        <option value="all">All labeled corpora (pooled)</option>
+        <option value="dataset=nebius_sweagent">nebius SWE-agent</option>
+        <option value="dataset=swerebench_openhands">SWE-rebench (OpenHands)</option>
+        <option value="dataset=swesmith">SWE-smith (SWE-agent)</option>
+      </select></div>
+    <div class="af-grid2">
+      <div class="af-card" id="k-card">
+        <h3 class="af-h3">AUC after k steps</h3>
+        <div class="af-chart dash-skeleton" data-draw="k-chart" data-source="curves" id="k-chart"></div>
+      </div>
+      <div class="af-card" id="frac-card">
+        <h3 class="af-h3">AUC after a share of the run</h3>
+        <div class="af-chart dash-skeleton" data-draw="frac-chart" data-source="curves" id="frac-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="monitor">
+    <h2 class="af-h2">What would a monitor save?</h2>
+    <p class="af-sub">The monitor checks a run at 5, 10, 15, 20, 30 … 100 steps and stops it when the failure probability passes a threshold. Thresholds are set per corpus so that the target share of resolved runs is stopped (false-positive rate), calibrated on one half of the repositories and applied to the other. Savings count every token a stopped run would still have used.</p>
+    <div class="af-grid2">
+      <div class="af-card" id="savings-card">
+        <h3 class="af-h3">Token savings vs false-positive rate</h3>
+        <div class="af-chart dash-skeleton" data-draw="savings-chart" data-source="monitor" id="savings-chart"></div>
+      </div>
+      <div class="af-card" id="monitor-table-card">
+        <h3 class="af-h3">At a 5 % target false-positive rate</h3>
+        <div class="af-table-wrap"><table class="af-table" data-source="monitor" data-row-key="target_fpr,scope"><thead><tr><th data-field="scope">Corpus</th><th data-field="fpr">False positives</th><th data-field="tpr">Failures stopped</th><th data-field="token_savings">Token savings</th><th data-field="median_stop_k">Median stop step</th></tr></thead><tbody data-draw="monitor-body"></tbody></table></div>
+        <p class="af-note">False positives: resolved runs that would have been stopped. Failures stopped: failing runs stopped at some checkpoint.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="restart">
+    <h2 class="af-h2">Do early stops buy successful restarts?</h2>
+    <p class="af-sub">Offline replay of issues with several logged runs: each policy works through the runs in random order (64 orders) within a token budget, in multiples of the corpus's median run cost. At twice the median cost the monitor policy changes the share of issues resolved by <b data-draw="kpi" data-kpi="restart_gain_2x" data-source="kpis" data-where="kpi=restart_gain_2x" data-field="value">—</b> relative to running every attempt to its end; fixed step caps cut off too many runs that would have succeeded.</p>
+    <div class="af-controls"><label for="rscope-select">Corpus</label>
+      <select class="dash-select" id="rscope-select" aria-label="Corpus for restarts">
+        <option value="all">All labeled corpora</option>
+        <option value="dataset=nebius_sweagent">nebius SWE-agent</option>
+        <option value="dataset=swerebench_openhands">SWE-rebench (OpenHands)</option>
+        <option value="dataset=swesmith">SWE-smith (SWE-agent)</option>
+      </select></div>
+    <div class="af-card" id="restart-card">
+      <h3 class="af-h3">Issues resolved within the budget</h3>
+      <div class="af-chart dash-skeleton" data-draw="restart-chart" data-source="restart" id="restart-chart"></div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="transfer">
+    <h2 class="af-h2">Do the signals transfer across frameworks?</h2>
+    <p class="af-sub">A model trained on SWE-agent runs (nebius, SWE-smith) scored on OpenHands runs (SWE-rebench), and the reverse, next to repository-disjoint cross-validation inside the target framework. In these corpora framework and model are confounded: every OpenHands run is Qwen3-Coder.</p>
+    <div class="af-card" id="transfer-card">
+      <div class="af-table-wrap"><table class="af-table" data-source="transfer" data-row-key="cut_type,cut_value,train"><thead><tr><th data-field="cut_value">Prefix</th><th data-field="train">Trained on</th><th data-field="test">Tested on</th><th data-field="auc">Transfer AUC</th><th data-field="in_domain_auc">In-framework AUC</th></tr></thead><tbody data-draw="transfer-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="mast">
+    <h2 class="af-h2">Do the same signals mark known failure modes?</h2>
+    <p class="af-sub">MAST-Data tags multi-agent traces with 14 failure modes. The tags come from an LLM judge (people labelled only 19 traces), so this is a check against an automated taxonomy, not human ground truth. Each cell is the AUC of one text signal on its own: above 0.5 the signal is higher in traces with that failure, below 0.5 lower.</p>
+    <div class="af-card" id="mast-card">
+      <div class="af-chart dash-skeleton" data-draw="mast-chart" data-source="mast" id="mast-chart"></div>
+    </div>
+  </section>
+
+  <section class="af-sec" id="perf">
+    <h2 class="af-h2">Performance study</h2>
+    <p class="af-sub">The core workload (steps, parsing, MinHash, prefix features, forced to completion without writing output) on a 20 % sample of the nebius corpus, with Spark local[n] on an 8-core / 16-thread CPU; every setting runs twice after a warm-up. A virtual machine outside this project (WSL) was using about two hardware threads when checked after the run, so repetitions differ by up to 2× and 16 Spark threads oversubscribe the CPU; past 8 cores the extra threads also share physical cores. Amdahl's law fitted to the median run times puts the serial share at <b data-draw="kpi" data-kpi="amdahl_serial" data-source="kpis" data-where="kpi=amdahl_serial" data-field="value">—</b> (R² <b data-draw="kpi" data-kpi="amdahl_r2" data-source="kpis" data-where="kpi=amdahl_r2" data-field="value">—</b>), which caps the speedup at <b data-draw="kpi" data-kpi="amdahl_max_speedup" data-source="kpis" data-where="kpi=amdahl_max_speedup" data-field="value">—</b>; the best measured speedup is <b data-draw="kpi" data-kpi="speedup_best" data-source="kpis" data-where="kpi=speedup_best" data-field="value">—</b> on <b data-draw="kpi" data-kpi="speedup_best_cores" data-source="kpis" data-where="kpi=speedup_best_cores" data-field="value">—</b> cores, from <b data-draw="kpi" data-kpi="t_one_core_s" data-source="kpis" data-where="kpi=t_one_core_s" data-field="value">—</b> on one core.</p>
+    <div class="af-grid2">
+      <div class="af-card" id="perf-card">
+        <h3 class="af-h3">Strong scaling: same data, more cores</h3>
+        <div class="af-chart dash-skeleton" data-draw="perf-chart" data-source="perf_strong" id="perf-chart"></div>
+      </div>
+      <div class="af-card" id="weak-card">
+        <h3 class="af-h3">Weak scaling: data grows with the cores</h3>
+        <div class="af-chart dash-skeleton" data-draw="weak-chart" data-source="perf_weak" id="weak-chart"></div>
+      </div>
+      <div class="af-card" id="partitions-card">
+        <h3 class="af-h3">Shuffle partitions on 16 cores</h3>
+        <div class="af-chart dash-skeleton" data-draw="partitions-chart" data-source="perf_partitions" id="partitions-chart"></div>
+      </div>
+      <div class="af-card" id="formats-card">
+        <h3 class="af-h3">The step table as JSON vs Parquet</h3>
+        <div class="af-table-wrap"><table class="af-table" data-source="perf_formats" data-row-key="format,query"><thead><tr><th data-field="format">Format</th><th data-field="query">Query</th><th data-field="bytes">Stored size</th><th data-field="median_s">Median time</th></tr></thead><tbody data-draw="formats-body"></tbody></table></div>
+        <p class="af-note">Same rows in each format (the nebius step table); times are for reading the files and answering the query, the median of five after one untimed run.</p>
+      </div>
+    </div>
+  </section>
+
+  <details class="af-details" id="definitions">
+    <summary>Definitions</summary>
+    <dl>
+      <dt>AUC</dt><dd>Probability that a randomly chosen failed run gets a higher failure score than a randomly chosen resolved one; 0.5 is chance.</dd>
+      <dt>Prefix after k steps</dt><dd>The first k LLM calls of a run that is still going after k calls: what a live monitor can see.</dd>
+      <dt>Prefix after a share of the run</dt><dd>The first ceil(p × n) calls of a run of n calls. Needs the final length, so it is an analysis lens, not a deployable monitor.</dd>
+      <dt>Repository-disjoint folds</dt><dd>Runs are split by repository, so no repository is in both the training and the test side.</dd>
+      <dt>False-positive rate</dt><dd>Share of resolved runs the monitor would have stopped.</dd>
+      <dt>Token savings</dt><dd>1 − tokens used with the monitor ÷ tokens used without; tokens are estimated as 4 characters per token of context plus output for every call.</dd>
+    </dl>
+  </details>
+</div>
+<script src="app.js"></script>
