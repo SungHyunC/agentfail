@@ -1,0 +1,27 @@
+<section id="pipeline" class="footed" data-transition="fade">
+<div class="top"><p class="eyebrow">방법 · 데이터와 파이프라인</p><div class="prog"><div class="pc done"></div><div class="pc done"></div><div class="pc now"></div><div class="pc"></div><div class="pc"></div><div class="pc"></div><div class="pc"></div></div></div>
+<h2 class="title">Spark 5단계로 모니터를 만든다</h2>
+<div class="body pipe">
+<div class="flowblock">
+<svg width="1664" height="24" viewBox="0 0 1664 24" aria-label="수집부터 모니터까지 다섯 단계를 잇는 선">
+<line x1="12" y1="12" x2="1368.8" y2="12" stroke="#3A4A63" stroke-width="2" stroke-dasharray="1360 1360" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1360;1360;0" keyTimes="0;0.15;1" dur="1.3s" begin="0s"/></line>
+<g fill="#0C1320" stroke="#C6F36A" stroke-width="3"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.08;0.3;1" dur="1.3s" begin="0s"/>
+<circle cx="12" cy="12" r="8"/><circle cx="351.2" cy="12" r="8"/><circle cx="690.4" cy="12" r="8"/><circle cx="1029.6" cy="12" r="8"/><circle cx="1368.8" cy="12" r="8"/>
+</g>
+</svg>
+<div class="stages">
+<div class="stage rise" style="--i:1"><p class="stage-no">01</p><h3 class="stage-name">수집</h3><p class="cap">샤드 162개 스트리밍, 형식 어댑터 6개</p></div>
+<div class="stage rise" style="--i:2"><p class="stage-no">02</p><h3 class="stage-name">ETL</h3><p class="cap">Spark SQL로 스텝 24.5&#160;M개 정리</p></div>
+<div class="stage rise" style="--i:3"><p class="stage-no">03</p><h3 class="stage-name">특징</h3><p class="cap">실행마다 20개 시점 × 행동 특징 57개</p></div>
+<div class="stage rise" style="--i:4"><p class="stage-no">04</p><h3 class="stage-name">모델</h3><p class="cap">시점별 부스팅 트리, 저장소 단위 교차검증</p></div>
+<div class="stage rise" style="--i:5"><p class="stage-no">05</p><h3 class="stage-name">모니터</h3><p class="cap">오경보 5%에서 멈추는 임계값</p></div>
+</div>
+</div>
+<div class="notes">
+<div class="note rise" style="--i:6"><h3 class="note-title">실행 641,490개, 코퍼스 6개</h3><p class="cap">스텝 24.5 M, 약 23 GB. 해결 여부 레이블이 있는 실행 223,112개</p></div>
+<div class="note rise" style="--i:7"><h3 class="note-title">단계마다 셔플은 한 번</h3><p class="cap">스텝을 실행 기준으로 한 번 파티셔닝하고 모든 윈도가 재사용</p></div>
+<div class="note rise" style="--i:8"><h3 class="note-title">모델 280개를 Spark 태스크로</h3><p class="cap">applyInPandas로 4.7분. Spark ML은 한 시점 5개에 14분</p></div>
+</div>
+</div>
+<p class="footer">Spark 4.3 local[16] 모드, 워크스테이션 한 대: Ryzen 7 7800X3D (8코어 16스레드), RAM 127 GB</p>
+</section>

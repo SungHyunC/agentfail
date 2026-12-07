@@ -7,6 +7,9 @@ spark-warehouse/
 metastore_db/
 derby.log
 
+# Font files for presentation/build.py (from Google Fonts, not stored here)
+presentation/fonts/
+
 # Python
 __pycache__/
 *.py[cod]

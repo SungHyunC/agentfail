@@ -1,0 +1,73 @@
+/* Presenter shell: the 1920x1080 stage scaled to the window, one slide shown at a time. */
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#stage { position: relative; flex: none; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage > section:not(.active) { display: none; }
+#stage > section.active { animation: slide-in 360ms ease-out both; }
+@keyframes slide-in { from { opacity: 0; } }
+body.nocursor, body.nocursor * { cursor: none !important; }
+
+#hud { position: fixed; right: 18px; bottom: 14px; font: 500 15px/1 'DM Mono', monospace; color: #7F8CA1; opacity: 0; transition: opacity 300ms; pointer-events: none; }
+#hud.on { opacity: 0.9; }
+#hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 10px 18px; border: 1px solid #2A3850; border-radius: 8px; background: rgba(12, 19, 32, 0.94); font: 15px/1.4 'Noto Sans KR', sans-serif; color: #A7B3C5; white-space: nowrap; opacity: 0; transition: opacity 500ms; pointer-events: none; }
+#hint.on { opacity: 1; }
+#hint b { font: 500 15px/1 'DM Mono', 'Noto Sans KR', monospace; color: #ECF0F6; }
+
+/* Demo slide: a replay of one logged run, started by the presenter. */
+#demo .body { gap: 56px; }
+.demo-left { width: 1120px; display: flex; flex-direction: column; gap: 24px; }
+/* 13 lines of 36 px fill the terminal exactly (518 = 13 x 36 + 2 x 24 padding + 2 x 1 border), so no line is cut. */
+.demo-term { position: relative; height: 518px; padding: 24px 36px; overflow: hidden; }
+.term-lines { flex: 1; min-height: 0; overflow: hidden; }
+.demo-term .tl { height: 36px; line-height: 36px; white-space: pre; }
+.tl-b { font-weight: 500; }
+.tl-err { color: #F06A6A; }
+.tl-ok { color: #C6F36A; font-weight: 500; }
+.tl.mon { color: #A7B3C5; }
+.tl.ghost { color: #4D5B72; }
+.tl.ghost .tl-err { color: #8C4A55; }
+.caret { display: inline-block; width: 13px; height: 26px; margin-left: 6px; vertical-align: -5px; background: #A7B3C5; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.demo-start { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 16px; padding: 20px 36px; border: 0; border-radius: 999px; background: #C6F36A; color: #0C1320; font: 700 32px/1 'Noto Sans KR', sans-serif; cursor: pointer; box-shadow: 0 10px 36px rgba(198, 243, 106, 0.16); }
+.demo-start svg { width: 22px; height: 24px; }
+.demo-start .key { padding: 7px 12px; border-radius: 8px; background: rgba(12, 19, 32, 0.14); font: 500 24px/1 'DM Mono', monospace; }
+#demo.running .demo-start, #demo.done .demo-start { display: none; }
+
+.strips { display: flex; flex-direction: column; gap: 14px; }
+.strip-row { display: flex; align-items: center; gap: 16px; }
+.strip-label { width: 64px; font-size: 24px; line-height: 30px; color: #A7B3C5; }
+.strip { position: relative; flex: 1; height: 30px; display: flex; align-items: center; gap: 3px; }
+.strip.tok { gap: 0; }
+.strip-val { width: 120px; font: 500 24px/30px 'DM Mono', 'Noto Sans KR', monospace; color: #ECF0F6; text-align: right; }
+.cell { position: relative; flex: 1; height: 30px; border-radius: 3px; box-shadow: inset 0 0 0 2px #2A3850; }
+.tcell { position: relative; flex: 0 1 auto; height: 30px; background: #111A2A; box-shadow: inset -1px 0 0 #070C15; }
+.cell.done, .cell.after { box-shadow: none; }
+.cell.done, .tcell.done { background: #55647C; }
+.cell.err, .tcell.err { background: #F06A6A; }
+.cell.after, .tcell.after { background: #1E2A3D; }
+.cell.after.err, .tcell.after.err { background: #5A2E38; }
+/* The stop marker sits on the stop cell's right edge and takes no space, so the strip gives nothing away before the stop. */
+.smark { position: absolute; z-index: 1; top: -8px; right: -4px; width: 5px; height: 46px; border-radius: 3px; background: #C6F36A; opacity: 0; transition: opacity 200ms; }
+.tcell > .smark { right: -2.5px; }
+.smark.on { opacity: 1; }
+.saved-lbl { position: absolute; z-index: 1; top: 0; height: 30px; display: flex; align-items: center; padding: 0 10px; border-radius: 4px; background: #070C15; font-size: 24px; font-weight: 700; line-height: 1; color: #C6F36A; white-space: nowrap; opacity: 0; transition: opacity 400ms; pointer-events: none; }
+.saved-lbl.on { opacity: 1; }
+
+#demo .demo-side { justify-content: space-between; gap: 0; }
+#demo .block { gap: 10px; padding-top: 20px; }
+.dv { transition: color 200ms; }
+.dv.hit { color: #C6F36A; }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 450ms ease-out, transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+#demo.done .reveal { opacity: 1; transform: none; }
+
+/* Print or save as PDF: one slide per 1920x1080 page, every slide in its finished state. */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; }
+  #viewport { position: static; display: block; overflow: visible; }
+  #stage { width: 1920px; height: auto; transform: none !important; }
+  #stage > section, #stage > section:not(.active) { position: relative; display: flex !important; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #hud, #hint, .demo-start, .caret { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

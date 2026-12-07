@@ -1,0 +1,49 @@
+<section id="scaling" class="footed" data-transition="fade">
+<div class="top"><p class="eyebrow">결과 · 성능</p><div class="prog"><div class="pc done"></div><div class="pc done"></div><div class="pc done"></div><div class="pc now"></div><div class="pc"></div><div class="pc"></div><div class="pc"></div></div></div>
+<h2 class="title">12스레드에서 파이프라인이 4.1배 빨라진다</h2>
+<div class="body">
+<div class="chart" style="width:1000px; height:560px">
+<svg width="1000" height="560" viewBox="0 0 1000 560" style="position:absolute; left:0; top:0" aria-label="Spark 스레드 수에 따른 속도 향상 선 그래프. 측정 중앙값은 1스레드 1.0, 2스레드 1.9, 4스레드 2.5, 8스레드 3.4, 12스레드 4.1, 16스레드 2.8배. 직렬 비율 0.23인 Amdahl 적합선은 3.6배 근처에서 평평해진다. 참고로 이상적인 선형 향상선을 함께 그렸다.">
+<line x1="80" y1="56" x2="720" y2="56" stroke="#1E2A3D" stroke-width="1.5"/>
+<line x1="80" y1="189.33" x2="720" y2="189.33" stroke="#1E2A3D" stroke-width="1.5"/>
+<line x1="80" y1="322.67" x2="720" y2="322.67" stroke="#1E2A3D" stroke-width="1.5"/>
+<line x1="80" y1="456" x2="720" y2="456" stroke="#3A4A63" stroke-width="2"/>
+<line x1="120" y1="389.33" x2="320" y2="56" stroke="#5D6B82" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<polyline points="120,389.33 140,366.17 160,347.28 200,318.33 240,297.18 320,268.37 400,249.64 480,236.5 560,226.77 640,219.27 720,213.32" fill="none" stroke="#A7B3C5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="645 645" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="645;645;0" keyTimes="0;0.2;1" dur="1.4s" begin="0s"/></polyline>
+<g stroke="#C6F36A" stroke-width="2" stroke-linecap="round"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.8;1" dur="1.6s" begin="0s"/>
+<line x1="120" y1="378.67" x2="120" y2="397.4"/><line x1="114" y1="378.67" x2="126" y2="378.67"/><line x1="114" y1="397.4" x2="126" y2="397.4"/>
+<line x1="160" y1="320.2" x2="160" y2="342.6"/><line x1="154" y1="320.2" x2="166" y2="320.2"/><line x1="154" y1="342.6" x2="166" y2="342.6"/>
+<line x1="240" y1="235.47" x2="240" y2="321.93"/><line x1="234" y1="235.47" x2="246" y2="235.47"/><line x1="234" y1="321.93" x2="246" y2="321.93"/>
+<line x1="400" y1="211.27" x2="400" y2="240.73"/><line x1="394" y1="211.27" x2="406" y2="211.27"/><line x1="394" y1="240.73" x2="406" y2="240.73"/>
+<line x1="560" y1="157.13" x2="560" y2="200.87"/><line x1="554" y1="157.13" x2="566" y2="157.13"/><line x1="554" y1="200.87" x2="566" y2="200.87"/>
+<line x1="720" y1="195.53" x2="720" y2="313.6"/><line x1="714" y1="195.53" x2="726" y2="195.53"/><line x1="714" y1="313.6" x2="726" y2="313.6"/>
+</g>
+<polyline points="120,389.33 160,332.42 240,289.23 400,226.97 560,180.72 720,271.89" fill="none" stroke="#C6F36A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="685 685" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="685;685;0" keyTimes="0;0.2;1" dur="1.4s" begin="0s"/></polyline>
+<g fill="#C6F36A" stroke="#0C1320" stroke-width="2"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.8;1" dur="1.6s" begin="0s"/>
+<circle cx="120" cy="389.33" r="7"/><circle cx="160" cy="332.42" r="7"/><circle cx="240" cy="289.23" r="7"/><circle cx="400" cy="226.97" r="7"/><circle cx="560" cy="180.72" r="7"/><circle cx="720" cy="271.89" r="7"/>
+</g>
+</svg>
+<p class="ax" style="left:80px; top:0; width:520px">1코어 대비 속도 향상 (배)</p>
+<p class="ax tick-y" style="left:0; top:39px; width:64px">6</p>
+<p class="ax tick-y" style="left:0; top:172px; width:64px">4</p>
+<p class="ax tick-y" style="left:0; top:306px; width:64px">2</p>
+<p class="ax tick-y" style="left:0; top:439px; width:64px">0</p>
+<p class="ax tick-x" style="left:100px; top:468px; width:40px">1</p>
+<p class="ax tick-x" style="left:140px; top:468px; width:40px">2</p>
+<p class="ax tick-x" style="left:220px; top:468px; width:40px">4</p>
+<p class="ax tick-x" style="left:380px; top:468px; width:40px">8</p>
+<p class="ax tick-x" style="left:540px; top:468px; width:40px">12</p>
+<p class="ax tick-x" style="left:700px; top:468px; width:40px">16</p>
+<p class="ax tick-x" style="left:80px; top:512px; width:640px">Spark 스레드 수, local[n]</p>
+<p class="series" style="left:306px; top:100px; width:200px">이상적 (선형)</p>
+<p class="series" style="left:740px; top:196px; width:256px">Amdahl 적합</p>
+<p class="series" style="left:740px; top:255px; width:256px">측정값 (중앙값)</p>
+</div>
+<div class="side" style="width:600px">
+<div class="kpi rise" style="--i:1"><p class="num-m">138 s → 33.5 s</p><p class="cap">1코어 대 12스레드 (nebius 20% 표본). 16스레드는 50 s로 더 느렸다</p></div>
+<div class="kpi rise" style="--i:2"><p class="num-m">s = 0.23</p><p class="cap">Amdahl 직렬 비율 (R² 0.96). 스레드가 늘수록 병렬 오버헤드가 커진다</p></div>
+<div class="kpi rise" style="--i:3"><p class="num-m">26배 작음</p><p class="cap">스텝 테이블, Parquet + zstd 대 JSON. 필터는 3.5–&#8288;4.5배 빠르다</p></div>
+</div>
+</div>
+<p class="footer">반복 실행의 중앙값이며, 막대는 최솟값–최댓값 범위다. 무관한 VM이 16스레드 중 약 2개를 쓰고 있었다.</p>
+</section>

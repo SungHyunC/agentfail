@@ -321,7 +321,7 @@ python -m pytest -m "not slow"     # unit tests (~1 min)
 python -m pytest                   # + end-to-end pipeline on synthetic data
 ```
 
-## Status (2026-12-01)
+## Status (2026-12-07)
 
 | proposal milestone | state |
 |---|---|
@@ -334,7 +334,7 @@ python -m pytest                   # + end-to-end pipeline on synthetic data
 | Follow-up: learning curve, failure signals, issue clustering, savings check | done (`results/learning_curve/`, `signals/`, `issues/`, `monitor/`) |
 | Follow-up: pre-flight check (what the issue predicts before step 1) | done 2026-11-29 (`results/preflight/`) |
 | Notebooks | done 2026-11-30 (`notebooks/`, stored with outputs) |
-| Slides | done (presentation 2026-12-08) |
+| Slides | done; talk on 2026-12-09, as an offline HTML deck with a demo slide in [`presentation/`](presentation/) |
 | Report | draft written 2026-11-30 (due 2026-12-16) |
 | Public GitHub release | repository public since 2026-12-01; final version due 2026-12-16 |
 
@@ -354,6 +354,7 @@ agentfail/            the package (python -m agentfail ...)
 configs/              datasets.yaml (pinned revisions), pipeline.yaml (all settings)
 docs/                 schema, methodology, dataset survey
 notebooks/            pipeline walkthrough, results, real-data exploration (stored with outputs)
+presentation/         the in-class talk: offline HTML deck with a demo slide, its PDF and build scripts
 scripts/              setup and full-run scripts; run_notebook.py executes a notebook without Jupyter
 tools/                Windows helpers (winutils-free filesystem shim, DLL warm-up)
 tests/                unit and end-to-end tests

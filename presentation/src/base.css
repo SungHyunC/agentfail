@@ -1,0 +1,8 @@
+/* The Slides viewer's defaults, so the deck's own CSS renders as it does in the app. */
+* { margin: 0; }
+html, body { height: 100%; }
+body { font: 32px/1.2 'Noto Sans KR', Arial, sans-serif; background: #03060B; overflow: hidden; -webkit-font-smoothing: antialiased; }
+h1 { font-size: 96px; font-weight: 600; }
+h2 { font-size: 64px; font-weight: 600; }
+h3 { font-size: 44px; font-weight: 600; }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty; word-break: keep-all; }
