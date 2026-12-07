@@ -1,0 +1,444 @@
+{
+ "run_id": "nebius_sweagent:train-00003-of-00012:6504",
+ "dataset": "nebius_sweagent",
+ "framework": "swe-agent",
+ "model": "swe-agent-llama-70b",
+ "instance_id": "tonioo__sievelib-84",
+ "resolved": false,
+ "chars_per_token": 4.0,
+ "target_fpr": 0.05,
+ "scores": {
+  "5": 0.8794219836733318,
+  "10": 0.9315768208827386,
+  "15": 0.9771711193315387,
+  "20": 0.9765070662572473,
+  "30": 0.9768123151509432,
+  "40": 0.9840057017956977
+ },
+ "thresholds": {
+  "5": 0.9391424896482463,
+  "10": 0.9510630670710066,
+  "15": 0.9692222054964471,
+  "20": 0.9795922716236691,
+  "30": 0.9870879801331108,
+  "40": 0.9888566151754652,
+  "50": 0.988512746064163,
+  "60": 0.9932573620988862,
+  "80": 0.9969056841468956,
+  "100": 0.9998803073436825
+ },
+ "steps": [
+  {
+   "i": 1,
+   "type": "search",
+   "cmd": "search_dir \"stop\"",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 8319.0
+  },
+  {
+   "i": 2,
+   "type": "view",
+   "cmd": "open sievelib/tests/test_parser.py",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 17255.0
+  },
+  {
+   "i": 3,
+   "type": "search",
+   "cmd": "search_file \"stop\" sievelib/commands.py",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 29999.0
+  },
+  {
+   "i": 4,
+   "type": "search",
+   "cmd": "search_dir \"stop\"",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 43220.0
+  },
+  {
+   "i": 5,
+   "type": "view",
+   "cmd": "open sievelib/tests/files/utf8_sieve.txt",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 57118.0
+  },
+  {
+   "i": 6,
+   "type": "search",
+   "cmd": "search_file \"stop\" sievelib/parser.py",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 71808.0
+  },
+  {
+   "i": 7,
+   "type": "search",
+   "cmd": "search_dir \"stop\"",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 87069.0
+  },
+  {
+   "i": 8,
+   "type": "view",
+   "cmd": "open sievelib/tests/test_parser.py",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 103546.0
+  },
+  {
+   "i": 9,
+   "type": "search",
+   "cmd": "search_file \"stop\" sievelib/tests/test_parser.py",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 124319.0
+  },
+  {
+   "i": 10,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 145823.0
+  },
+  {
+   "i": 11,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 169205.0
+  },
+  {
+   "i": 12,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 194464.0
+  },
+  {
+   "i": 13,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 222914.0
+  },
+  {
+   "i": 14,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 253281.0
+  },
+  {
+   "i": 15,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 285525.0
+  },
+  {
+   "i": 16,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 320960.0
+  },
+  {
+   "i": 17,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 358272.0
+  },
+  {
+   "i": 18,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 398775.0
+  },
+  {
+   "i": 19,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 441155.0
+  },
+  {
+   "i": 20,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 486726.0
+  },
+  {
+   "i": 21,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 534174.0
+  },
+  {
+   "i": 22,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 584813.0
+  },
+  {
+   "i": 23,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 637329.0
+  },
+  {
+   "i": 24,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 693036.0
+  },
+  {
+   "i": 25,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 750620.0
+  },
+  {
+   "i": 26,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 811395.0
+  },
+  {
+   "i": 27,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 874047.0
+  },
+  {
+   "i": 28,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 939890.0
+  },
+  {
+   "i": 29,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1007610.0
+  },
+  {
+   "i": 30,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1078521.0
+  },
+  {
+   "i": 31,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1151309.0
+  },
+  {
+   "i": 32,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1227288.0
+  },
+  {
+   "i": 33,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1305144.0
+  },
+  {
+   "i": 34,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1386191.0
+  },
+  {
+   "i": 35,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1469115.0
+  },
+  {
+   "i": 36,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1555230.0
+  },
+  {
+   "i": 37,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1643222.0
+  },
+  {
+   "i": 38,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1734405.0
+  },
+  {
+   "i": 39,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1827465.0
+  },
+  {
+   "i": 40,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 1923716.0
+  },
+  {
+   "i": 41,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 2021844.0
+  },
+  {
+   "i": 42,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 2123163.0
+  },
+  {
+   "i": 43,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 2226359.0
+  },
+  {
+   "i": 44,
+   "type": "edit",
+   "cmd": "edit 192:192 stop (type: action) end_of_edit",
+   "err": true,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 2332746.0
+  },
+  {
+   "i": 45,
+   "type": "view",
+   "cmd": "goto 192",
+   "err": false,
+   "tf": false,
+   "tp": false,
+   "cum_chars": 2441010.0
+  }
+ ],
+ "summary": {
+  "run_id": "nebius_sweagent:train-00003-of-00012:6504",
+  "resolved": false,
+  "stopped_at": 15,
+  "total_tokens": 610252.5,
+  "tokens_at_stop": 71381.25
+ }
+}

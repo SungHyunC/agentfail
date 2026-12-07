@@ -1,0 +1,22 @@
+<section id="demo" class="deep footed">
+<div class="top"><p class="eyebrow">시연 · 실행 6504 다시 보기</p><div class="prog"></div></div>
+<h2 class="title">막힌 실행을 15스텝에서 멈춘다</h2>
+<div class="body">
+<div class="demo-left">
+<div class="term demo-term">
+<div class="term-lines" id="demo-lines"></div>
+<button class="demo-start" id="demo-start" type="button" tabindex="-1"><svg viewBox="0 0 22 24" aria-hidden="true"><path d="M2 1.5v21L21 12z" fill="currentColor"/></svg>시연 시작<span class="key">Space</span></button>
+</div>
+<div class="strips">
+<div class="strip-row"><p class="strip-label">스텝</p><div class="strip" id="strip-steps"></div><p class="strip-val" id="v-steps">0 / 45</p></div>
+<div class="strip-row"><p class="strip-label">토큰</p><div class="strip tok" id="strip-tokens"><p class="saved-lbl" id="saved-lbl">88% 절약</p></div><p class="strip-val" id="v-tokens">0%</p></div>
+</div>
+</div>
+<div class="demo-side">
+<div class="block"><h3 class="label">모니터 판단 · 실패 확률 대 기준</h3><p class="num-m dv" id="k-mon">–</p><p class="cap" id="k-mon-cap">5스텝마다 실패 확률을 기준과 비교</p></div>
+<div class="block"><h3 class="label">사용한 토큰</h3><p class="num-l dv" id="k-tok">0</p><p class="cap" id="k-tok-cap">스텝이 쌓일수록 문맥이 길어진다</p></div>
+<div class="block reveal"><h3 class="label">아낀 토큰</h3><p class="num-hero lime" id="k-saved">88%</p><p class="cap" id="k-saved-cap">45스텝 중 15스텝에서 멈췄다</p></div>
+</div>
+</div>
+<p class="footer">실제 로그 재생 · 점수는 이 실행의 저장소를 학습에 쓰지 않은 모델의 예측 · 터미널: python -m agentfail replay --pick caught</p>
+</section>
